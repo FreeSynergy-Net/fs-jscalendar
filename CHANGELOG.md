@@ -4,6 +4,8 @@ Versions follow ADR 0064 (0.0.N). No tag is set by the work branch.
 
 ## Unreleased
 
+- Only the pin changes: `fs-types` lifted to rev ddd9e136b316d79dd2f8d0de7964fcbc24f195e0 (adds `SecretId`, same version 0.0.8), so the dependants see one `fs-types`. No code change.
+- Auf Deutsch: Nur der Pin aendert sich: `fs-types` auf rev ddd9e136b316d79dd2f8d0de7964fcbc24f195e0 (neu: `SecretId`, gleiche Version 0.0.8), damit die Abhaengigen ein `fs-types` sehen. Keine Code-Aenderung.
 - Only the pin changes: `fs-types` lifted to rev cf1b18d76ea6271cc54f5c0bb6f0520806df27cb (v0.0.8), the `fs-release` workflow pin to 7659dcc1074c81c8197af1d204b3425f0d78e6fe. No code change.
 - Auf Deutsch: Nur der Pin aendert sich: `fs-types` auf rev cf1b18d76ea6271cc54f5c0bb6f0520806df27cb (v0.0.8), der `fs-release`-Workflow-Pin auf 7659dcc1074c81c8197af1d204b3425f0d78e6fe. Keine Code-Aenderung.
 - Only the pin changes: `fs-types` is lifted from the tag `v0.0.6` to `rev = 722d3ce0156711d40cb278f2e835e865d9448290` (v0.0.7 line), so the dependants see exactly one `fs-types` in their graph. No code change.
