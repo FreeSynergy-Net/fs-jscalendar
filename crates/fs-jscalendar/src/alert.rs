@@ -8,6 +8,7 @@ use fs_types::Utc;
 /// What an offset trigger counts from. RFC 8984 knows only `start` and `end`; for a task `End`
 /// means its due time (a task has no end), so tasks use `End` where they say "due".
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub enum RelativeTo {
     /// The start.
     Start,
@@ -15,8 +16,9 @@ pub enum RelativeTo {
     End,
 }
 
-/// What a reminder does.
+/// What a reminder does. RFC 8984 section 4.5.2 also allows IANA-registered and vendor values, so the enum grows.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub enum AlertAction {
     /// Show it.
     Display,
@@ -57,10 +59,10 @@ pub struct Alert {
 }
 
 impl Alert {
+    /// Pattern: Factory method - the one way to make the value from outside the crate.
+    ///
     /// A reminder that was not acknowledged yet. The struct is `#[non_exhaustive]` (it grows with the standard),
     /// so other crates build it through this function and set `acknowledged` on the value.
-    ///
-    /// Pattern: Factory method - the one way to make the value from outside the crate.
     #[must_use]
     pub fn new(key: impl Into<String>, trigger: Trigger, action: AlertAction) -> Self {
         Self {

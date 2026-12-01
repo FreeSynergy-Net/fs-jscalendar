@@ -57,12 +57,12 @@ pub struct Origin {
 }
 
 impl Origin {
+    /// Pattern: Factory method (builder-light) - the one way to make the value from outside the crate; the
+    /// optional fields are set by plain assignment instead of a builder type.
+    ///
     /// An origin with the fields every import knows; `foreign_recurrence_id`, `foreign_etag`, `prod_id` and
     /// `original` start as `None` and are set on the value (the fields stay public). The struct is
     /// `#[non_exhaustive]` (it grows with the standard), so other crates build it through this function.
-    ///
-    /// Pattern: Factory method (builder-light) - the one way to make the value from outside the crate; the
-    /// optional fields are set by plain assignment instead of a builder type.
     #[must_use]
     #[allow(clippy::similar_names)] // the argument names are the field names
     pub fn new(

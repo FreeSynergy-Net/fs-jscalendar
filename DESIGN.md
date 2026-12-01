@@ -9,7 +9,7 @@ task status (`fs-tasks`). A type moves here only when both owners really use it.
 
 ## State
 
-Version 0.0.5. Taken from `fs-tasks-core` and `fs-calendars-core`, which held identical copies.
+Version 0.1.0 (first registry version). Taken from `fs-tasks-core` and `fs-calendars-core`, which held identical copies.
 
 | Area | State |
 |---|---|
@@ -31,7 +31,7 @@ Version 0.0.5. Taken from `fs-tasks-core` and `fs-calendars-core`, which held id
 |---|---|---|
 | `model/macros.rs` | Template method (macro form) | fixes the skeleton of an object; owners list only their own members |
 | `model/{participant,rule}.rs` | Value object | plain serde data, lossless `extra` |
-| `recurrence/rule.rs`, `origin.rs`, `alert.rs` | Value object | typed shapes shared by calendar and tasks, field for field the ones both topic traits use; basic types from `fs-types` |
+| `recurrence/rule.rs`, `origin.rs`, `alert.rs` | Value object + Factory method (`new`, `every`) | typed shapes shared by calendar and tasks, field for field the ones both topic traits use; basic types from `fs-types` |
 | `recurrence/{read,write}.rs` | Adapter | RRULE text <-> typed rule; outside the subset the text is kept (`Recurrence::Original`), no JSON in-between form (ADR 0030) |
 | `time/source.rs`, `bundled.rs`, `system.rs` | Strategy + Template method | `ZoneSource`: where tz rules come from |
 | `time/select.rs` | Factory | picks the newest of system and bundled tzdb at first use |
@@ -45,7 +45,7 @@ Version 0.0.5. Taken from `fs-tasks-core` and `fs-calendars-core`, which held id
 
 ## Decisions
 
-- **Errors:** owners turn `fs_jscalendar::Error` into their own with one `From` and keep the same variants.
+- **Errors:** owners turn `fs_jscalendar::Error` into their own with one `From`; because `Error` is `#[non_exhaustive]`, that `match` needs a `_` arm.
 - **Panic seam and golden test:** every call into `calcard-next` runs inside `shielded` (`catch_unwind`, a panic becomes `Error`); `tests/golden_recurrence.rs` fixes recurrence, UNTIL, EXDATE, RECURRENCE-ID and the Berlin DST change against hand-derived JSCalendar 2.0 values.
 - **`calcard-next` is pinned to `=3.0.1`:** the maintained fork of calcard 0.3.14 (Apache-2.0 OR MIT); the own `upgrade.rs` stays (it keeps obsolete 1.0 data in the legacy property, rounds fractions and reports notes; `JSCalendar::upgrade` does none of that and works on typed values).
 - **`uid`s without `fs-store`:** this crate stores nothing, so it does not depend on the store. `new_uid` makes the same `urn:uuid:` + UUIDv7 form.

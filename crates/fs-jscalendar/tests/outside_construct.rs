@@ -70,3 +70,20 @@ fn recurrence_rule_every_is_plain_and_fields_are_settable() {
     r.end = RuleEnd::Count(3);
     assert_eq!(r.end, RuleEnd::Count(3));
 }
+
+#[test]
+fn model_struct_is_built_from_outside_by_default_and_assignment() {
+    use fs_jscalendar::model::Participant;
+    let mut p = Participant::default();
+    p.name = Some("Ada".to_owned());
+    p.email = Some("ada@example.org".to_owned());
+    p.roles.insert("attendee".to_owned(), true);
+    assert_eq!(p.name.as_deref(), Some("Ada"));
+
+    let q = Participant::person("Bob", "bob@example.org", "owner");
+    assert_eq!(
+        q.calendar_address.as_deref(),
+        Some("mailto:bob@example.org")
+    );
+    assert_eq!(q.roles.get("owner"), Some(&true));
+}
