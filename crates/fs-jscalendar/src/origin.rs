@@ -55,3 +55,37 @@ pub struct Origin {
     /// (ADR 0085 section 1, ADR 0086 point 4).
     pub original: Option<FileRef>,
 }
+
+impl Origin {
+    /// An origin with the fields every import knows; `foreign_recurrence_id`, `foreign_etag`, `prod_id` and
+    /// `original` start as `None` and are set on the value (the fields stay public). The struct is
+    /// `#[non_exhaustive]` (it grows with the standard), so other crates build it through this function.
+    ///
+    /// Pattern: Factory method (builder-light) - the one way to make the value from outside the crate; the
+    /// optional fields are set by plain assignment instead of a builder type.
+    #[must_use]
+    #[allow(clippy::similar_names)] // the argument names are the field names
+    pub fn new(
+        channel: OriginChannel,
+        source: Reference,
+        media_type: MediaType,
+        foreign_uid: impl Into<String>,
+        imported: Utc,
+        importer: impl Into<String>,
+        rev_at_import: Revision,
+    ) -> Self {
+        Self {
+            channel,
+            source,
+            media_type,
+            foreign_uid: foreign_uid.into(),
+            foreign_recurrence_id: None,
+            foreign_etag: None,
+            prod_id: None,
+            imported,
+            importer: importer.into(),
+            rev_at_import,
+            original: None,
+        }
+    }
+}
