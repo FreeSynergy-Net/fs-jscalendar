@@ -25,6 +25,7 @@ use crate::upgrade_times::{round_times, whole_seconds};
 
 /// Result of an upgrade.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct Upgraded {
     /// The upgraded JSCalendar value (a `Group` is upgraded entry by entry).
     pub value: Value,

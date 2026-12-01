@@ -13,6 +13,7 @@ use crate::error::{Error, Result, quoted};
 
 /// Where the active tz database comes from.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum TzSource {
     /// A zoneinfo directory of the operating system.
     System(PathBuf),

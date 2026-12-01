@@ -1,8 +1,20 @@
 # Changelog
 
-Versions follow ADR 0064 (0.0.N). No tag is set by the work branch.
+Versions follow ADR 0064 (0.N.x: appending = x, a break = N). No tag is set by the work branch.
 
-## Unreleased
+## 0.1.0 (unreleased; the tag v0.1.0 is set by the owner)
+
+### English
+- First registry version (W1): `fs-types` now comes from the registry `freesynergy` as `version = "0.1"` instead of a git `rev`; the lock file is no longer committed (a library resolves fresh); the old lock gate file `.fs-lock-sources.toml` is removed; `.cargo/config.toml` names the registry.
+- `#[non_exhaustive]` on the enums and structs that will grow: `OriginChannel`, `Origin`, `Upgraded`, `Trigger`, `Alert`, `Issue`, `Error`, `Component`, `IcsPart`, `ReadRecurrence`, `Recurrence`, `ReadRule`, `RruleProblem`, `RecurrenceRule`, `RuleEnd`, `TzSource` and the structs made by `typed_object!` / `calendar_object!` (the macro also marks structs of other crates that use it). Other crates can no longer write these as struct literals: new `Alert::new`; the model structs have `Default`.
+- Built and checked against `fs-types` 0.1.0 from the registry: no other code change.
+
+### Deutsch
+- Erste Registry-Fassung (W1): `fs-types` kommt jetzt aus dem Registry `freesynergy` als `version = "0.1"` statt aus einem git-`rev`; die Lock-Datei wird nicht mehr eingecheckt (eine Bibliothek loest frisch auf); die alte Gate-Datei `.fs-lock-sources.toml` entfaellt; `.cargo/config.toml` nennt das Registry.
+- `#[non_exhaustive]` an den Enums und Structs, die wachsen werden: `OriginChannel`, `Origin`, `Upgraded`, `Trigger`, `Alert`, `Issue`, `Error`, `Component`, `IcsPart`, `ReadRecurrence`, `Recurrence`, `ReadRule`, `RruleProblem`, `RecurrenceRule`, `RuleEnd`, `TzSource` und die Structs aus `typed_object!` / `calendar_object!` (das Makro markiert auch Structs anderer Crates, die es nutzen). Andere Crates koennen diese nicht mehr als Struct-Literal schreiben: neu `Alert::new`; die Modell-Structs haben `Default`.
+- Gebaut und geprueft gegen `fs-types` 0.1.0 aus dem Registry: keine weitere Code-Aenderung.
+
+## 0.0.8 (never tagged; folded into 0.1.0)
 
 - Only the pin changes: `fs-types` lifted to rev ddd9e136b316d79dd2f8d0de7964fcbc24f195e0 (adds `SecretId`, same version 0.0.8), so the dependants see one `fs-types`. No code change.
 - Auf Deutsch: Nur der Pin aendert sich: `fs-types` auf rev ddd9e136b316d79dd2f8d0de7964fcbc24f195e0 (neu: `SecretId`, gleiche Version 0.0.8), damit die Abhaengigen ein `fs-types` sehen. Keine Code-Aenderung.

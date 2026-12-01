@@ -62,6 +62,7 @@ pub struct ByMonth {
 
 /// How a rule ends.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub enum RuleEnd {
     /// Never.
     Never,
@@ -74,6 +75,7 @@ pub enum RuleEnd {
 /// A recurrence rule the owners can compute with (the subset they support, calendar plan D5).
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[allow(missing_docs)]
+#[non_exhaustive]
 pub struct RecurrenceRule {
     pub frequency: Frequency,
     pub interval: u32,

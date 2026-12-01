@@ -8,6 +8,7 @@ use super::{RecurrenceRule, RruleProblem};
 
 /// A recurrence read for a reference point with a time, with what the reading normalised.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct ReadRecurrence {
     /// The recurrence.
     pub recurrence: Recurrence,
@@ -19,6 +20,7 @@ pub struct ReadRecurrence {
 // The rule is not boxed: its shape is the one both owners' stand-ins have, and a series has few of them.
 #[allow(clippy::large_enum_variant)]
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum Recurrence {
     /// A rule inside the supported subset.
     Rule(RecurrenceRule),

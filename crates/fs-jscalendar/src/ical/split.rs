@@ -7,6 +7,7 @@ use std::collections::BTreeMap;
 
 /// Which objects a caller owns: its components become parts, the other kind stays out of them.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum Component {
     /// `VEVENT`, owned by `fs-calendars`.
     Event,
@@ -33,6 +34,7 @@ impl Component {
 /// The part of an `.ics` stream that belongs to one `UID` (master + its overrides, with the
 /// calendar header and all `VTIMEZONE`s).
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct IcsPart {
     /// The `UID` shared by the part's components.
     pub uid: String,

@@ -24,6 +24,7 @@ pub(crate) fn short(key: &str) -> &str {
 
 /// One validation problem with a path into the JSCalendar object.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct Issue {
     /// JSON-pointer-like path, e.g. `/recurrenceRule/count`.
     pub path: String,
@@ -42,6 +43,7 @@ pub type Result<T> = std::result::Result<T, Error>;
 
 /// Everything that can go wrong with the shared types.
 #[derive(Debug, thiserror::Error)]
+#[non_exhaustive]
 pub enum Error {
     /// The object violates JSCalendar 2.0 (all problems listed).
     #[error("JSCalendar 2.0 violation: {}", .0.iter().map(ToString::to_string).collect::<Vec<_>>().join("; "))]

@@ -17,3 +17,5 @@ Thumbs.db
 *.swp
 # local secrets (crates.io token etc. live in ~/.cargo, never here)
 .env
+# Libraries commit no lock file (only end products do): CI resolves fresh against the registry
+Cargo.lock

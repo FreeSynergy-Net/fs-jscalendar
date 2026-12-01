@@ -8,6 +8,7 @@ use fs_types::{FileRef, LocalDateTime, MediaType, Reference, Revision, Utc};
 
 /// The channel an object came in through.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub enum OriginChannel {
     /// A file.
     File,
@@ -28,6 +29,7 @@ pub enum OriginChannel {
 
 /// The origin of an imported object.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct Origin {
     /// How it came in.
     pub channel: OriginChannel,

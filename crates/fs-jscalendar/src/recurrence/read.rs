@@ -11,6 +11,7 @@ use super::{ByMonth, Frequency, NDay, RecurrenceRule, RuleEnd, Weekday};
 
 /// A rule read for a reference point with a time, with what the reading normalised.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct ReadRule {
     /// The rule.
     pub rule: RecurrenceRule,
@@ -20,6 +21,7 @@ pub struct ReadRule {
 
 /// Why RRULE text is not inside the subset. The text is kept by the caller, never dropped.
 #[derive(Clone, Debug, PartialEq, Eq, thiserror::Error)]
+#[non_exhaustive]
 pub enum RruleProblem {
     /// A part that is not `NAME=value`, or a name given twice.
     #[error("malformed or repeated part")]

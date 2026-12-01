@@ -6,15 +6,14 @@ use fs_jscalendar::alert::{Alert, AlertAction, RelativeTo, Trigger};
 
 #[test]
 fn offset_relative_to_end_keeps_its_form() {
-    let a = Alert {
-        key: "due".into(),
-        trigger: Trigger::Offset {
+    let a = Alert::new(
+        "due",
+        Trigger::Offset {
             seconds: -3600,
             relative_to: RelativeTo::End,
         },
-        action: AlertAction::Display,
-        acknowledged: None,
-    };
+        AlertAction::Display,
+    );
     assert_eq!(a.clone(), a);
     assert!(matches!(
         a.trigger,

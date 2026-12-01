@@ -26,6 +26,7 @@ pub enum AlertAction {
 
 /// When a reminder fires.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum Trigger {
     /// `seconds` from the start or end (negative: before).
     Offset {
@@ -43,6 +44,7 @@ pub enum Trigger {
 
 /// A reminder.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct Alert {
     /// Key in the object (JSCalendar `Id`).
     pub key: String,
@@ -52,4 +54,15 @@ pub struct Alert {
     pub action: AlertAction,
     /// When it was acknowledged.
     pub acknowledged: Option<Utc>,
+}
+
+impl Alert {
+    /// A reminder that was not acknowledged yet. The struct is `#[non_exhaustive]` (it grows with the standard),
+    /// so other crates build it through this function and set `acknowledged` on the value.
+    ///
+    /// Pattern: Factory method - the one way to make the value from outside the crate.
+    #[must_use]
+    pub fn new(key: impl Into<String>, trigger: Trigger, action: AlertAction) -> Self {
+        Self { key: key.into(), trigger, action, acknowledged: None }
+    }
 }

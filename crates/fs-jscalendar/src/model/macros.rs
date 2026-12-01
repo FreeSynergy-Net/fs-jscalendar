@@ -11,6 +11,7 @@ macro_rules! typed_object {
     ($(#[$m:meta])* $name:ident { $($body:tt)* }) => {
         $(#[$m])*
         #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize)]
+        #[non_exhaustive]
         #[serde(default)]
         pub struct $name {
             #[serde(rename = "@type", skip_serializing_if = "Option::is_none")]

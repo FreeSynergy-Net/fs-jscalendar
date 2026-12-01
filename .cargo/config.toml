@@ -10,3 +10,6 @@ debug = false                    # no debug info for dependencies
 debug = false
 strip = "symbols"
 lto = "thin"
+
+[registries.freesynergy]
+index = "https://github.com/FreeSynergy-Net/fs-crates"
