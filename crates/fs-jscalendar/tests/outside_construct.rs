@@ -65,7 +65,7 @@ fn alert_new_and_acknowledged_assignment() {
 fn recurrence_rule_every_is_plain_and_fields_are_settable() {
     let mut r = RecurrenceRule::every(Frequency::Weekly, 2);
     assert_eq!(r.interval, 2);
-    assert!(r.by_day.is_empty());
+    assert_eq!(r.by_day.len(), 0);
     assert_eq!(r.end, RuleEnd::Never);
     r.end = RuleEnd::Count(3);
     assert_eq!(r.end, RuleEnd::Count(3));
