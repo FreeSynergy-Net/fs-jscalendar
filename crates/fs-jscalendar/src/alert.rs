@@ -63,6 +63,11 @@ impl Alert {
     /// Pattern: Factory method - the one way to make the value from outside the crate.
     #[must_use]
     pub fn new(key: impl Into<String>, trigger: Trigger, action: AlertAction) -> Self {
-        Self { key: key.into(), trigger, action, acknowledged: None }
+        Self {
+            key: key.into(),
+            trigger,
+            action,
+            acknowledged: None,
+        }
     }
 }
